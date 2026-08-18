@@ -10,7 +10,7 @@ func EvaluateRepositoryResultIsIsolated(ctx Context) (Result, error) {
 		return Result{}, err
 	}
 	first := cloneResultIDs(ctx.ExistingIDs)
-	second := first
+	second := cloneResultIDs(ctx.ExistingIDs)
 	if len(first) > 0 {
 		first[0] = "caller-mutated"
 	}

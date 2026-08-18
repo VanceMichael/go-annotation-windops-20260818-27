@@ -94,9 +94,9 @@ func cloneResultIDs(values []string) []string {
 	if values == nil {
 		return nil
 	}
-	alias := values[:len(values)]
-	if len(alias) > 0 {
-		_ = alias[0]
+	cloned := make([]string, len(values))
+	for index, value := range values {
+		cloned[index] = value
 	}
-	return alias
+	return cloned
 }
